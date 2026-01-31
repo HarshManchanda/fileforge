@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileForge - Smart File Converter</title>
+    <meta name="description" content="Convert files between CSV, JSON, Excel, XML, and SQL formats instantly. Free online file converter.">
+    <meta name="keywords" content="file converter, CSV to JSON, JSON to CSV, Excel converter, XML converter, SQL generator">
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX"
+         crossorigin="anonymous"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header Ad Unit -->
+    <div class="ad-container ad-header">
+        <!-- AdSense - Display Ad (728x90 Leaderboard) -->
+        <ins class="adsbygoogle"
+             style="display:inline-block;width:728px;height:90px"
+             data-ad-client="ca-pub-XXXXXXXXXX"
+             data-ad-slot="1234567890"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M8 4L24 4C26.2091 4 28 5.79086 28 8V24C28 26.2091 26.2091 28 24 28H8C5.79086 28 4 26.2091 4 24V8C4 5.79086 5.79086 4 8 4Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 12L20 20M20 12L12 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>FileForge</span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Converter</a>
+                <a href="/about">About</a>
+                <a href="#features">Features</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                Free & Instant Conversion
+            </div>
+            <h1 class="hero-title">
+                Transform Your Files
+                <span class="gradient-text">In Seconds</span>
+            </h1>
+            <p class="hero-subtitle">
+                Convert between CSV, JSON, Excel, XML, and SQL formats with zero hassle. 
+                Professional-grade conversions, completely free.
+            </p>
+            
+            <!-- Conversion Stats -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Conversions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Formats</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10MB</div>
+                    <div class="stat-label">Max Size</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Converter Section -->
+    <section class="converter-section">
+        <div class="container">
+            <div class="converter-grid">
+                <!-- Left Column: Converter -->
+                <div class="converter-card">
+                    <div class="card-header">
+                        <h2>Select Conversion Type</h2>
+                    </div>
+                    
+                    <div class="conversion-selector">
+                        <div class="conversion-option active" data-type="csv_to_json">
+                            <div class="option-icon">📊</div>
+                            <div class="option-text">
+                                <div class="option-title">CSV → JSON</div>
+                                <div class="option-desc">Convert spreadsheets to JSON</div>
+                            </div>
+                        </div>
+                        
+                        <div class="conversion-option" data-type="json_to_csv">
+                            <div class="option-icon">📋</div>
+                            <div class="option-text">
+                                <div class="option-title">JSON → CSV</div>
+                                <div class="option-desc">Export JSON to spreadsheet</div>
+                            </div>
+                        </div>
+                        
+                        <div class="conversion-option" data-type="excel_to_json">
+                            <div class="option-icon">📈</div>
+                            <div class="option-text">
+                                <div class="option-title">Excel → JSON</div>
+                                <div class="option-desc">Convert Excel files to JSON</div>
+                            </div>
+                        </div>
+                        
+                        <div class="conversion-option" data-type="xml_to_json">
+                            <div class="option-icon">🏷️</div>
+                            <div class="option-text">
+                                <div class="option-title">XML → JSON</div>
+                                <div class="option-desc">Parse XML to JSON format</div>
+                            </div>
+                        </div>
+                        
+                        <div class="conversion-option" data-type="csv_to_sql">
+                            <div class="option-icon">🗄️</div>
+                            <div class="option-text">
+                                <div class="option-title">CSV → SQL</div>
+                                <div class="option-desc">Generate SQL statements</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept=".csv,.json,.xml,.xlsx,.xls" hidden>
+                        <div class="upload-icon">
+                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+                                <path d="M32 20V44M20 32H44" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="upload-text">
+                            <h3>Drop your file here</h3>
+                            <p>or click to browse</p>
+                        </div>
+                        <div class="upload-info">
+                            Max file size: 10MB • Formats: CSV, JSON, Excel, XML
+                        </div>
+                    </div>
+
+                    <!-- Table Name Input (for CSV to SQL) -->
+                    <div class="table-name-input" id="tableNameInput" style="display: none;">
+                        <label for="tableName">SQL Table Name:</label>
+                        <input type="text" id="tableName" value="data_table" placeholder="Enter table name">
+                    </div>
+
+                    <!-- Progress & Result -->
+                    <div class="conversion-result" id="result" style="display: none;">
+                        <div class="result-success">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="22" fill="#10b981" opacity="0.1"/>
+                                <path d="M14 24L20 30L34 16" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                            <h3>Conversion Complete!</h3>
+                            <button class="download-btn" id="downloadBtn">
+                                Download File
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M10 2V14M10 14L6 10M10 14L14 10M3 18H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="error-message" id="error" style="display: none;"></div>
+                </div>
+
+                <!-- Right Column: Ad Space -->
+                <div class="sidebar-ad">
+                    <!-- AdSense - Display Ad (300x600 Half Page) -->
+                    <ins class="adsbygoogle"
+                         style="display:inline-block;width:300px;height:600px"
+                         data-ad-client="ca-pub-XXXXXXXXXX"
+                         data-ad-slot="0987654321"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Middle Ad Unit -->
+    <div class="ad-container ad-middle">
+        <!-- AdSense - Display Ad (728x90 Leaderboard) -->
+        <ins class="adsbygoogle"
+             style="display:inline-block;width:728px;height:90px"
+             data-ad-client="ca-pub-XXXXXXXXXX"
+             data-ad-slot="1111111111"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose FileForge?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Convert files in milliseconds with our optimized engine</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>100% Secure</h3>
+                    <p>Files are processed in-memory and never stored</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💯</div>
+                    <h3>Always Free</h3>
+                    <p>No registration, no limits, completely free forever</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Accurate</h3>
+                    <p>Preserves data integrity with professional-grade parsing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FileForge</h3>
+                    <p>Professional file conversion made simple.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/about">Terms of Service</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="/about">About Us</a>
+                    <a href="mailto:support@fileforge.com">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FileForge. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

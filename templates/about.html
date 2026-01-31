@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - FileForge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M8 4L24 4C26.2091 4 28 5.79086 28 8V24C28 26.2091 26.2091 28 24 28H8C5.79086 28 4 26.2091 4 24V8C4 5.79086 5.79086 4 8 4Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 12L20 20M20 12L12 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>FileForge</span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/privacy">Privacy</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px; padding: 80px 40px;">
+        <h1 style="font-family: 'Syne', sans-serif; font-size: 48px; margin-bottom: 32px;">About FileForge</h1>
+        
+        <div style="line-height: 1.8; color: var(--text-muted);">
+            <p style="margin-bottom: 24px; font-size: 18px;">
+                FileForge is a free, fast, and secure online file conversion tool that helps you convert 
+                between different data formats effortlessly.
+            </p>
+
+            <h2 style="font-family: 'Syne', sans-serif; font-size: 28px; margin: 40px 0 16px; color: var(--text);">Our Mission</h2>
+            <p style="margin-bottom: 24px;">
+                We believe file conversion should be simple, fast, and accessible to everyone. That's why 
+                FileForge is completely free with no registration required.
+            </p>
+
+            <h2 style="font-family: 'Syne', sans-serif; font-size: 28px; margin: 40px 0 16px; color: var(--text);">Supported Conversions</h2>
+            <ul style="margin-left: 24px; margin-bottom: 24px; font-size: 16px;">
+                <li style="margin-bottom: 12px;"><strong>CSV → JSON:</strong> Convert CSV spreadsheets to JSON format</li>
+                <li style="margin-bottom: 12px;"><strong>JSON → CSV:</strong> Export JSON data to CSV files</li>
+                <li style="margin-bottom: 12px;"><strong>Excel → JSON:</strong> Transform Excel workbooks to JSON</li>
+                <li style="margin-bottom: 12px;"><strong>XML → JSON:</strong> Parse XML documents into JSON</li>
+                <li style="margin-bottom: 12px;"><strong>CSV → SQL:</strong> Generate SQL INSERT statements from CSV</li>
+            </ul>
+
+            <h2 style="font-family: 'Syne', sans-serif; font-size: 28px; margin: 40px 0 16px; color: var(--text);">Why Choose Us?</h2>
+            <ul style="margin-left: 24px; margin-bottom: 24px; font-size: 16px;">
+                <li style="margin-bottom: 12px;">🚀 <strong>Fast:</strong> Instant conversions powered by optimized algorithms</li>
+                <li style="margin-bottom: 12px;">🔒 <strong>Secure:</strong> Files processed in-memory, never stored</li>
+                <li style="margin-bottom: 12px;">💯 <strong>Free:</strong> No hidden fees, no registration required</li>
+                <li style="margin-bottom: 12px;">🎯 <strong>Accurate:</strong> Professional-grade data parsing</li>
+                <li style="margin-bottom: 12px;">📱 <strong>Mobile-friendly:</strong> Works on all devices</li>
+            </ul>
+
+            <h2 style="font-family: 'Syne', sans-serif; font-size: 28px; margin: 40px 0 16px; color: var(--text);">Contact</h2>
+            <p style="margin-bottom: 24px;">
+                Have questions or feedback? We'd love to hear from you!<br>
+                <strong>Email:</strong> support@fileforge.com
+            </p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 FileForge. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

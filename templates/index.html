@@ -135,6 +135,15 @@
                         </div>
                     </div>
 
+                    <!-- Selected Conversion Display -->
+                    <div class="selected-conversion" id="selectedConversion">
+                        <div class="selected-label">Selected Conversion:</div>
+                        <div class="selected-type">
+                            <span class="type-icon">📊</span>
+                            <span class="type-text">CSV → JSON</span>
+                        </div>
+                    </div>
+
                     <!-- Upload Area -->
                     <div class="upload-area" id="uploadArea">
                         <input type="file" id="fileInput" accept=".csv,.json,.xml,.xlsx,.xls" hidden>
@@ -148,8 +157,27 @@
                             <h3>Drop your file here</h3>
                             <p>or click to browse</p>
                         </div>
-                        <div class="upload-info">
+                        <div class="upload-info" id="uploadInfo">
                             Max file size: 10MB • Formats: CSV, JSON, Excel, XML
+                        </div>
+                    </div>
+
+                    <!-- File Selected Display -->
+                    <div class="file-selected" id="fileSelected" style="display: none;">
+                        <div class="file-info">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <path d="M12 8L28 8C29.1046 8 30 8.89543 30 10V30C30 31.1046 29.1046 32 28 32H12C10.8954 32 10 31.1046 10 30V10C10 8.89543 10.8954 8 12 8Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 16H24M16 20H24M16 24H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <div class="file-details">
+                                <div class="file-name" id="fileName"></div>
+                                <div class="file-size" id="fileSize"></div>
+                            </div>
+                            <button class="remove-file-btn" onclick="removeFile()" type="button">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
                         </div>
                     </div>
 
@@ -157,6 +185,16 @@
                     <div class="table-name-input" id="tableNameInput" style="display: none;">
                         <label for="tableName">SQL Table Name:</label>
                         <input type="text" id="tableName" value="data_table" placeholder="Enter table name">
+                    </div>
+
+                    <!-- Convert Button -->
+                    <div class="convert-button-container" id="convertBtnContainer" style="display: none;">
+                        <button class="convert-btn" onclick="performConversion()" type="button">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16M16 10L12 6M16 10L12 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Convert File
+                        </button>
                     </div>
 
                     <!-- Progress & Result -->

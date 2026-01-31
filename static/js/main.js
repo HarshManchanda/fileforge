@@ -2,18 +2,59 @@
 let selectedConversionType = 'csv_to_json';
 let selectedFile = null;
 
+// Conversion type metadata
+const conversionMeta = {
+    'csv_to_json': {
+        icon: '📊',
+        text: 'CSV → JSON',
+        accept: ['.csv'],
+        acceptText: 'CSV files'
+    },
+    'json_to_csv': {
+        icon: '📋',
+        text: 'JSON → CSV',
+        accept: ['.json'],
+        acceptText: 'JSON files'
+    },
+    'excel_to_json': {
+        icon: '📈',
+        text: 'Excel → JSON',
+        accept: ['.xlsx', '.xls'],
+        acceptText: 'Excel files (.xlsx, .xls)'
+    },
+    'xml_to_json': {
+        icon: '🏷️',
+        text: 'XML → JSON',
+        accept: ['.xml'],
+        acceptText: 'XML files'
+    },
+    'csv_to_sql': {
+        icon: '🗄️',
+        text: 'CSV → SQL',
+        accept: ['.csv'],
+        acceptText: 'CSV files'
+    }
+};
+
 // DOM Elements
 const uploadArea = document.getElementById('uploadArea');
 const fileInput = document.getElementById('fileInput');
+const fileSelected = document.getElementById('fileSelected');
+const fileName = document.getElementById('fileName');
+const fileSize = document.getElementById('fileSize');
+const convertBtnContainer = document.getElementById('convertBtnContainer');
 const resultDiv = document.getElementById('result');
 const errorDiv = document.getElementById('error');
 const tableNameInput = document.getElementById('tableNameInput');
 const conversionOptions = document.querySelectorAll('.conversion-option');
+const selectedConversion = document.getElementById('selectedConversion');
+const uploadInfo = document.getElementById('uploadInfo');
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
     initializeConversionOptions();
     initializeUploadArea();
+    updateSelectedConversionDisplay();
 });
 
 // Conversion Type Selection
@@ -28,6 +69,9 @@ function initializeConversionOptions() {
             
             // Update selected conversion type
             selectedConversionType = option.dataset.type;
+            
+            // Update display
+            updateSelectedConversionDisplay();
             
             // Show/hide table name input for CSV to SQL
             if (selectedConversionType === 'csv_to_sql') {
@@ -45,17 +89,25 @@ function initializeConversionOptions() {
     });
 }
 
+// Update the selected conversion display
+function updateSelectedConversionDisplay() {
+    const meta = conversionMeta[selectedConversionType];
+    selectedConversion.innerHTML = `
+        <div class="selected-label">Selected Conversion:</div>
+        <div class="selected-type">
+            <span class="type-icon">${meta.icon}</span>
+            <span class="type-text">${meta.text}</span>
+        </div>
+    `;
+    
+    // Update upload info text
+    uploadInfo.textContent = `Max file size: 10MB • Accepted: ${meta.acceptText}`;
+}
+
 // Update accepted file types based on conversion
 function updateAcceptedFileTypes() {
-    const acceptMap = {
-        'csv_to_json': '.csv',
-        'json_to_csv': '.json',
-        'excel_to_json': '.xlsx,.xls',
-        'xml_to_json': '.xml',
-        'csv_to_sql': '.csv'
-    };
-    
-    fileInput.setAttribute('accept', acceptMap[selectedConversionType] || '*');
+    const meta = conversionMeta[selectedConversionType];
+    fileInput.setAttribute('accept', meta.accept.join(','));
 }
 
 // Upload Area Interactions
@@ -95,51 +147,46 @@ function initializeUploadArea() {
 
 // Handle File Selection
 function handleFileSelect(file) {
+    const meta = conversionMeta[selectedConversionType];
+    
     // Validate file size (10MB)
     const maxSize = 10 * 1024 * 1024;
     if (file.size > maxSize) {
-        showError('File too large! Maximum size is 10MB.');
+        showError('File too large! Maximum size is 10MB. Please choose a smaller file.');
         return;
     }
     
     // Validate file type
     const extension = '.' + file.name.split('.').pop().toLowerCase();
-    const acceptedTypes = fileInput.getAttribute('accept').split(',');
     
-    if (!acceptedTypes.includes(extension)) {
-        showError(`Invalid file type. Please upload a ${acceptedTypes.join(', ')} file.`);
+    if (!meta.accept.includes(extension)) {
+        showError(`Invalid file type! Please upload a ${meta.acceptText} for ${meta.text} conversion.`);
         return;
     }
     
+    // File is valid - store it
     selectedFile = file;
     
-    // Update upload area to show file name
-    uploadArea.innerHTML = `
-        <div class="upload-icon">
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-                <path d="M32 8L32 40M32 40L20 28M32 40L44 28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-                <rect x="12" y="48" width="40" height="8" rx="2" fill="currentColor" opacity="0.3"/>
-            </svg>
-        </div>
-        <div class="upload-text">
-            <h3>${file.name}</h3>
-            <p>${formatFileSize(file.size)}</p>
-        </div>
-        <button class="convert-btn" onclick="performConversion()" style="
-            margin-top: 24px;
-            padding: 14px 32px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.3s;
-        " onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
-            Convert File
-        </button>
-    `;
+    // Update UI to show selected file
+    fileName.textContent = file.name;
+    fileSize.textContent = formatFileSize(file.size);
+    
+    // Hide upload area, show file selected
+    uploadArea.style.display = 'none';
+    fileSelected.style.display = 'block';
+    convertBtnContainer.style.display = 'block';
+    
+    hideError();
+}
+
+// Remove selected file
+function removeFile() {
+    selectedFile = null;
+    fileInput.value = '';
+    
+    uploadArea.style.display = 'block';
+    fileSelected.style.display = 'none';
+    convertBtnContainer.style.display = 'none';
     
     hideError();
 }
@@ -151,16 +198,13 @@ async function performConversion() {
         return;
     }
     
-    // Show loading state
-    uploadArea.innerHTML = `
-        <div class="upload-icon">
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" class="spin">
-                <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="4" stroke-dasharray="20 160" opacity="0.3"/>
+    // Hide convert button, show loading
+    convertBtnContainer.innerHTML = `
+        <div style="text-align: center; padding: 20px;">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" class="spin" style="color: var(--primary); margin: 0 auto;">
+                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="4" stroke-dasharray="20 120" opacity="0.3"/>
             </svg>
-        </div>
-        <div class="upload-text">
-            <h3>Converting...</h3>
-            <p>Please wait</p>
+            <p style="margin-top: 16px; color: var(--text-muted); font-size: 16px;">Converting your file...</p>
         </div>
     `;
     
@@ -170,7 +214,10 @@ async function performConversion() {
         .spin { animation: spin 1s linear infinite; }
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     `;
-    document.head.appendChild(style);
+    if (!document.getElementById('spin-style')) {
+        style.id = 'spin-style';
+        document.head.appendChild(style);
+    }
     
     // Prepare form data
     const formData = new FormData();
@@ -203,14 +250,36 @@ async function performConversion() {
         a.href = url;
         a.download = filename;
         
-        // Show success and download button
+        // Show success
+        convertBtnContainer.style.display = 'none';
+        resultDiv.innerHTML = `
+            <div class="result-success">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="22" fill="#10b981" opacity="0.1"/>
+                    <path d="M14 24L20 30L34 16" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <h3>Conversion Complete!</h3>
+                <button class="download-btn" onclick="downloadFile('${url}', '${filename}')">
+                    Download ${filename}
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2V14M10 14L6 10M10 14L14 10M3 18H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="secondary-btn" onclick="resetForNewConversion()" style="
+                    margin-top: 12px;
+                    padding: 12px 24px;
+                    background: transparent;
+                    border: 2px solid var(--border);
+                    color: var(--text);
+                    border-radius: 8px;
+                    font-size: 14px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s;
+                ">Convert Another File</button>
+            </div>
+        `;
         resultDiv.style.display = 'block';
-        uploadArea.style.display = 'none';
-        
-        document.getElementById('downloadBtn').onclick = () => {
-            a.click();
-            window.URL.revokeObjectURL(url);
-        };
         
         // Track conversion for ad optimization
         if (typeof gtag !== 'undefined') {
@@ -222,8 +291,32 @@ async function performConversion() {
         
     } catch (error) {
         showError(error.message);
-        resetUpload();
+        
+        // Reset convert button
+        convertBtnContainer.innerHTML = `
+            <button class="convert-btn" onclick="performConversion()" type="button">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10H16M16 10L12 6M16 10L12 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Convert File
+            </button>
+        `;
     }
+}
+
+// Download file function
+function downloadFile(url, filename) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    window.URL.revokeObjectURL(url);
+}
+
+// Reset for new conversion
+function resetForNewConversion() {
+    resetUpload();
+    resultDiv.style.display = 'none';
 }
 
 // Helper Functions
@@ -249,9 +342,16 @@ function formatFileSize(bytes) {
 }
 
 function showError(message) {
-    errorDiv.textContent = message;
+    errorDiv.innerHTML = `
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: inline-block; vertical-align: middle; margin-right: 12px;">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 8V12M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>${message}</span>
+    `;
     errorDiv.style.display = 'block';
     
+    // Auto-hide after 5 seconds
     setTimeout(() => {
         hideError();
     }, 5000);
@@ -264,24 +364,11 @@ function hideError() {
 function resetUpload() {
     selectedFile = null;
     fileInput.value = '';
-    resultDiv.style.display = 'none';
-    uploadArea.style.display = 'block';
     
-    uploadArea.innerHTML = `
-        <div class="upload-icon">
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-                <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
-                <path d="M32 20V44M20 32H44" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-        </div>
-        <div class="upload-text">
-            <h3>Drop your file here</h3>
-            <p>or click to browse</p>
-        </div>
-        <div class="upload-info">
-            Max file size: 10MB • Formats: CSV, JSON, Excel, XML
-        </div>
-    `;
+    uploadArea.style.display = 'block';
+    fileSelected.style.display = 'none';
+    convertBtnContainer.style.display = 'none';
+    resultDiv.style.display = 'none';
     
     hideError();
 }
